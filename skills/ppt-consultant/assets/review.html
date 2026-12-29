@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>K07　PPT 制作与质量审核</title>
+<style>
+:root{--ink:#152f38;--green:#006c67;--muted:#526a72;--line:#d9e3e5;--mist:#eef5f4;--gold:#a0561d;--paper:#fff;--page:#f5f8f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;color:var(--ink);background:var(--page);font:16px/1.85 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}a{text-decoration:none;color:inherit}button,select,input,textarea,.btn{font:inherit;color:inherit;line-height:1.5;border:1px solid #bbced0;border-radius:6px;background:white;padding:9px 13px;max-width:100%}button,.btn{cursor:pointer;white-space:nowrap;font-size:14px;font-weight:600;display:inline-block}button:hover,.btn:hover{background:#eef7f5;border-color:var(--green)}button.primary,.primary{background:var(--green);color:white;border-color:var(--green)}.primary:hover{background:#004e4b}*:focus-visible{outline:3px solid #eea047;outline-offset:3px}
+.frame{max-width:1470px;margin:auto;display:grid;grid-template-columns:262px minmax(0,1fr);gap:38px;padding:0 32px}aside{height:100vh;position:sticky;top:0;overflow:auto;padding:32px 10px 20px 0}aside header{padding:0 8px 25px;font:bold 21px/1.3 Arial,sans-serif;letter-spacing:-.4px}header i{color:var(--green);font-style:normal}header span{display:block;letter-spacing:.08em;color:var(--muted);font:13px/2.15 "Microsoft YaHei",sans-serif}
+nav a{display:flex;align-items:center;gap:12px;padding:9px 8px 9px 10px;border-radius:6px;font-size:14px;line-height:1.6;margin:2px 0}nav a:hover,nav a.sel{color:var(--green);background:#e2eeeb;font-weight:700}
+nav em,small{font:600 13px/1.5 Consolas,monospace;color:var(--green)}nav b{display:block;font-size:12px;letter-spacing:.1em;margin:20px 0 6px 10px;color:var(--muted)}nav .keylink{font-weight:700}aside .memo{font-size:12px;color:var(--muted);margin:26px 8px;border-top:1px solid var(--line);padding-top:14px}
+main{min-width:0;background:white;border-left:1px solid #e2eaea;border-right:1px solid #e2eaea;padding:0 clamp(24px,4vw,66px) 52px}main>header{padding:56px 0 36px;border-bottom:1px solid var(--line)}.eyebrow{font:bold 14px/1.6 Arial,sans-serif;color:var(--green);letter-spacing:1.4px}h1{letter-spacing:-.03em;font-size:clamp(30px,3.5vw,46px);line-height:1.3;margin:14px 0 18px}h2{font-size:26px;line-height:1.5;margin:0 0 16px;letter-spacing:-.02em}h2 small{color:var(--green);font-size:17px;display:inline-block;margin-right:13px;vertical-align:3px}h3{font-size:19px;line-height:1.55;margin:28px 0 10px;color:#0b524e}p{margin:10px 0 14px}strong{font-weight:700;color:#123e41}section{padding:38px 0;border-bottom:1px solid var(--line)}.lead{font-size:18px;color:#385862;max-width:44em;line-height:1.8} .tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:18px 0 0}
+.introgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:28px 0 25px}.introgrid div{border-top:3px solid #438d86;padding-top:10px}.introgrid strong{font-size:17px}.introgrid p{font-size:14px;color:var(--muted);margin:5px 0;line-height:1.65}
+.scroll{overflow:auto;margin:18px 0 22px}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7;text-align:left}
+th,td{padding:12px 14px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}td:first-child{font-weight:600;color:#134846}th{background:#e7f1ef;color:#124746}td:first-child,th:first-child{width:21%}td:nth-child(2),th:nth-child(2){width:37%}#s06 td:first-child,#s06 th:first-child{width:10%}#s06 td:nth-child(2),#s06 th:nth-child(2){width:24%}#s03 td,#s03 th,#s07 .scroll:first-of-type td,#s07 .scroll:first-of-type th{width:27%}#s03 td:first-child,#s03 th:first-child,#s07 .scroll:first-of-type td:first-child,#s07 .scroll:first-of-type th:first-child{width:19%}
+ul,ol{padding-left:24px}li{margin-bottom:8px}li::marker{color:var(--green);font-weight:bold}blockquote{margin:18px 0;border-left:3px solid var(--green);background:var(--mist);padding:14px 22px}
+.muted,figcaption{font-size:14px;color:var(--muted);line-height:1.75}figure{margin:18px 0}figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}figcaption{margin:8px 0}.pair{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pair button[aria-pressed=true]{color:white;background:#135953;border-color:#135953}.pair span{margin-left:auto}
+fieldset{border:0;min-width:0;margin:0;padding:0}.fields{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin:20px 0}label{font-size:14px;font-weight:600}label input:not([type=checkbox]){margin-top:5px;display:block;width:100%;font-weight:400}
+.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:16px 18px;border-left:4px solid var(--gold);background:#fcf6eb;margin:16px 0}.bar.ok{background:#eaf6f0;border-color:var(--green)}.bar.bad{background:#fbeeee;border-color:#9c2525}.bar span{font-size:14px}.bar b{font-size:20px}.bar a{font-size:14px;margin-left:auto;color:var(--green);text-decoration:underline}.row{display:grid;grid-template-columns:1.05fr 130px 1.1fr;gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}.row b{font-size:15px}.row small{margin-right:8px}.row p{font-size:13px;line-height:1.6;color:var(--muted);margin:2px 0}.row select{font-size:14px;width:100%;padding:9px 6px}.row textarea{font-size:14px;min-height:80px;resize:vertical;width:100%;padding:9px}.row.missing textarea{border-color:#c17828}.row.bad select{background:#fff0ef;color:#992222}.row.ok select{background:#edf6f2;color:#005745}.printnote{display:none}.warn{color:#973821}.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}.check-tools{margin:20px 0}.risk{display:flex;align-items:flex-start;gap:8px;line-height:1.7}.risk input{width:17px;height:17px;flex-shrink:0}main>footer{font-size:13px;color:var(--muted);padding-top:22px}summary{cursor:pointer;font-weight:600;color:var(--green)}
+@media(max-width:1050px){.frame{grid-template-columns:215px minmax(0,1fr);padding:0 14px;gap:14px}main{padding:0 26px 36px}.row{grid-template-columns:1fr 130px}.row textarea{grid-column:1/-1}.introgrid{gap:12px}nav a{font-size:13px;gap:7px}}
+@media(max-width:820px){.frame{display:block;padding:0}aside{height:auto;padding:13px 14px;position:static}aside header{padding:4px 4px 9px;font-size:18px}aside header span,aside .memo,nav b{display:none}nav{display:flex;overflow:auto;gap:6px}nav a{white-space:nowrap;font-size:14px;background:#e9f1f0}main{padding:0 17px 24px;border:none}main>header{padding:28px 0}.lead{font-size:16px}h2{font-size:22px}h3{font-size:18px}.introgrid{display:block;margin:22px 0}.introgrid div{border-width:1px;padding:10px 0 6px}section{padding:26px 0}.fields{grid-template-columns:1fr}.row{gap:6px}table{font-size:14px}th,td{padding:9px 7px}.bar{gap:8px}.pair span{display:none}.scroll table{min-width:540px}.scroll{border-right:2px solid #dbebe8}blockquote{margin:14px 0;padding:10px 13px}.tools{gap:7px}.tools button,.tools .btn{padding:9px 10px}}
+@media print{@page{size:A4;margin:17mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:10pt;color:#142d37;background:white;line-height:1.55}.frame{display:block;padding:0}main{padding:0;border:0}aside,button,.btn,.tools,.pair,.risk,.noshow,select,textarea,#message,main>footer,.bar a{display:none!important}.printnote{display:block;white-space:pre-wrap;font-size:10pt;overflow-wrap:anywhere}section{padding:15px 0}h1{font-size:24pt}h2{font-size:17pt}h3{font-size:13pt;margin:17px 0 8px}h2,h3,thead{break-after:avoid}tr,.row,figure,.introgrid{break-inside:avoid}.row{grid-template-columns:1fr 1fr;padding:10px 0}.row p,.muted,td,th{font-size:9pt;line-height:1.55}td,th{padding:7px 8px}.scroll{overflow:visible}.scroll table{min-width:0}.fields{grid-template-columns:1fr 1fr 1fr}.fields input{display:none!important}section#case,section#qa{break-before:page}body.onlyqa main>:not(#qa){display:none}body.onlyqa #qa{break-before:auto;padding:0}body.onlyqa .row{padding:7px 0;grid-template-columns:1fr 1fr}body.onlyqa .row b{font-size:10pt}body.onlyqa .row p{font-size:8.5pt;line-height:1.4}body.onlyqa .row .printnote{font-size:9pt;line-height:1.48}body.onlyqa h3{margin:10pt 0 4pt}body.onlyqa .fields{margin:8pt 0}body.onlyqa .bar{margin:9pt 0}main>header{padding:0 0 22px}.lead{font-size:12pt}.bar{padding:10px}.bar b{font-size:13pt}}
+main{max-width:1050px;margin:auto;padding:0 32px}#qa{break-before:auto}.frame{display:block}@media(max-width:700px){main{padding:0 15px}}</style></head>
+<body><main><section id="qa"><h2><small>K07</small>演示文稿审核工作表</h2>
+<p class="noshow">按单页或整稿填写。页面根据你登记的检查结果汇总交付状态，不会自动读取或评测 PPT。通过需写证据，不适用需写理由。修改仅保留在当前页面，关闭前请保存记录。</p>
+<div class="tools check-tools"><button class="primary" id="fresh">新建空白表</button><button id="imp">读取记录</button><input id="file" type="file" accept=".json,application/json" hidden><button id="save">保存记录</button><button id="prt">打印审核表</button></div>
+<p id="message" role="status" class="muted"></p>
+<div class="fields"><label>项目<input id="name" placeholder="如 企业 AI 转型" maxlength="140"><span class="printnote"></span></label><label>版本<input id="rev" placeholder="文件或修订版本" maxlength="140"><span class="printnote"></span></label><label>范围和使用环境<input id="scope" placeholder="如 第 4 页，在线演示" maxlength="240"><span class="printnote"></span></label></div>
+<label class="risk"><input type="checkbox" id="risk">有尚未排除的阻断风险，例如其他客户敏感信息可能残留。勾选后暂停交付。</label>
+<div id="verdict" class="bar" aria-live="polite"><b id="res"></b><span id="detail"></span></div>
+<p class="muted">有 P0 或阻断风险则暂停交付。有 P1 时退回修改。必要项目未验证或缺少依据时保持待验证。P2 为不影响使用的优化项。</p><div id="list"></div><div class="tools"><button class="primary" id="save2">保存记录</button><button id="print2">打印审核表</button><a href="#qa" class="btn">返回审核结论</a></div>
+</section><footer>本地离线版　　AI-YO PPT Consultant V1.1.1　　K07 制作与质量审核</footer></main>
+<script>
+const checks=[["A01", "任务与范围", "对照任务说明，受众、用途、版本、页数和交付形式均吻合"], ["A02", "材料边界", "逐项核对新增事实的出处，确认使用公开材料的范围已经获准"], ["A03", "判断与证据", "为每个关键结论定位依据，区分事实、数据、观点、推断、建议、假设"], ["A04", "数值与单位", "按原始口径复算合计、占比和变化，核对期间、样本、分母及舍入差"], ["A05", "例外与风险", "找出会改变结论的反例、限制或前提，正文可见或已降低断言强度"], ["B01", "单页目的", "用一句话回答该页解决的问题，核对标题、正文和图形表达同一件事"], ["B02", "全稿逻辑", "连读标题能说出完整主线。相邻页有承接，摘要与结论一致"], ["B03", "受众任务", "按第 05 节对应场景做一次模拟，写下听众能完成的具体动作"], ["B04", "语言质量", "逐句清理空话、错别字与含糊代词，术语和客户名称前后一致"], ["B05", "关系表达", "对照业务含义检查并列、先后、因果、层级及循环，避免错误暗示"], ["C01", "模板来源", "记录模板版本和源页，核对实际版式与保留对象。仿制时明确说明"], ["C02", "品牌固定区", "同尺度比对标志、标题位置、背景、页脚、保密标记和页码"], ["C03", "页面可读性", "在预期画面大小检查层次、字号、对比、对齐、间距和阅读顺序"], ["C04", "完整渲染", "逐页查看实际渲染，末行、图例、图标和项目符号无截断、遮挡、错字形或越界"], ["C05", "表格与图表", "比对可见值和源数据，首尾行列、轴、图例、方向和异常值均正确"], ["D01", "保存与重开", "实际重开最终文件，按页检查渲染、中文、顺序、对象和页数"], ["D02", "可编辑范围", "在副本或工作版改动文字与关键对象并重读。图表和表格另按第 04 节实测"], ["D03", "导航与配套", "测试目录跳转、交叉引用、讲稿、附件及需要播放的多媒体"], ["D04", "隐藏信息", "核查旧客户痕迹、批注、备注、隐藏页、外链、图表工作簿和文件属性"], ["D05", "交付一致性", "核对实际交付范围和版本。各格式单独验证，记录目标软件、已测与未测环境及限制"]];
+const by=id=>document.getElementById(id), statuses=['待验证','通过','不适用','P0','P1','P2'];
+const fieldNames=['name','rev','scope'],always=['A01','A02','B01','B03','D05'];
+const groups={A:'任务与证据',B:'逻辑与受众',C:'模板与画面',D:'文件与交付'};
+let modified=false;
+for(let [id,t,q] of checks){
+ if(id.endsWith('01')){let h=document.createElement('h3');h.textContent=id[0]+'　'+groups[id[0]];by('list').append(h)}
+ let d=document.createElement('div');d.className='row';d.id='r'+id;
+ d.innerHTML='<div><small>'+id+'</small><b>'+t+'</b><p>'+q+'</p></div><select id="s'+id+'" aria-label="'+t+'的状态"></select><textarea rows="3" aria-label="'+t+'的依据" id="n'+id+'" placeholder="页码、证据、影响或复查结果"></textarea><div class="printnote"></div>';by('list').append(d);
+ for(let s of statuses)if(s!=='不适用'||!always.includes(id))by('s'+id).add(new Option(s,s));
+}
+function getState(){
+ let d={schema:'k07.1',risk:by('risk').checked,rows:checks.map(([id])=>({id,value:by('s'+id).value,note:by('n'+id).value}))};
+ fieldNames.forEach(k=>d[k]=by(k).value);return d
+}
+function update(){
+ const st=getState();const a=Object.fromEntries(statuses.map(s=>[s,0]));let missing=0;
+ for(let r of st.rows){
+  let el=by('r'+r.id),lack=!r.note.trim()&&r.value!=='待验证';if(lack)missing++;
+  a[r.value]++;el.className='row'+(lack?' missing':'')+(['P0','P1'].includes(r.value)?' bad':r.value==='通过'&&!lack?' ok':'');
+  el.querySelector('.printnote').textContent=r.value+'　'+(r.note.trim()||'未写依据');
+ }
+ let absent=fieldNames.some(k=>!st[k].trim());
+ for(let k of fieldNames)by(k).nextElementSibling.textContent=st[k]||'未填';
+ let verdict=st.risk||a.P0?'暂停交付':a.P1?'退回修改':a['待验证']||missing||absent?'待验证':'可以交付';
+ by('verdict').className='bar '+(verdict==='可以交付'?'ok':verdict==='待验证'?'':'bad');
+ by('res').textContent=verdict;
+ by('detail').textContent=statuses.filter(s=>a[s]).map(s=>s+' '+a[s]+' 项').join('，')+(missing?'。另有 '+missing+' 项缺少记录':'')+(absent?'。项目、版本或范围待补':'')+(st.risk?'。阻断风险未排除':'');
+}
+function canChange(){return !modified||confirm('会替换当前表内未保存的修改，是否继续？')}
+function loadRecord(data,msg){
+ if(!canChange())return false;
+ fieldNames.forEach(k=>by(k).value=data?.[k]||'');by('risk').checked=data?.risk||false;
+ checks.forEach(([id],i)=>{by('s'+id).value=data?.rows[i].value||'待验证';by('n'+id).value=data?.rows[i].note||''});
+ modified=false;update();by('message').textContent=msg;return true
+}
+by('fresh').onclick=()=>loadRecord(null,'已新建空白表。');
+by('qa').addEventListener('input',e=>{if(e.target.id==='file')return;modified=true;by('message').textContent='内容已修改，关闭页面前请保存记录。';update()});
+by('imp').onclick=()=>by('file').click();by('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(f.size>3000000)throw Error('size');let d=JSON.parse(await f.text());
+  if(d.schema!=='k07.1'||!fieldNames.every(k=>typeof d[k]==='string'&&d[k].length<=by(k).maxLength)||typeof d.risk!=='boolean'||!Array.isArray(d.rows)||d.rows.length!==checks.length||!d.rows.every((r,i)=>r.id===checks[i][0]&&statuses.includes(r.value)&&!(r.value==='不适用'&&always.includes(r.id))&&typeof r.note==='string'))throw Error('format');
+  loadRecord(d,'已读取审核记录。')
+ }catch{by('message').textContent='无法读取该文件，请选择本表保存的 JSON 记录。'}finally{e.target.value=''}
+};
+function save(){
+ const st=getState();st.verdict=by('res').textContent;
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(st,null,2)],{type:'application/json'}));a.href=u;a.download='K07_审核记录_'+(st.name+'_'+st.rev).replace(/[^a-zA-Z0-9一-龥_-]/g,'').slice(0,60)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);modified=false;by('message').textContent='已请求下载 JSON 文件。请检查下载目录，下次可点“读取记录”继续。'
+}
+function paper(){update();document.body.classList.add('onlyqa');window.print()}
+window.onafterprint=()=>document.body.classList.remove('onlyqa');by('prt').onclick=by('print2').onclick=paper;by('save').onclick=by('save2').onclick=save;
+update();window.addEventListener('beforeunload',e=>{if(modified){e.preventDefault();e.returnValue=''}});
+</script></body></html>

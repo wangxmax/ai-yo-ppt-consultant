@@ -1,0 +1,13 @@
+interface:
+  display_name: AI-YO PPT Consultant
+  short_description: 做汇报、提方案、讲培训，像顾问一样从需求出发，帮你理清思路，把 PPT 做漂亮
+  default_prompt: 请用 $ppt-consultant 帮我做一套 PPT。先弄清我要给谁讲、解决什么问题，再帮我理清思路，做好每一页。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

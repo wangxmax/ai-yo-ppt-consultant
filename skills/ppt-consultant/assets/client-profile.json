@@ -1,0 +1,31 @@
+{
+  "schema": "ppt-consultant.profile.v1",
+  "client_key": "",
+  "allowed_scope": "",
+  "template": {
+    "reference": "",
+    "version": "",
+    "hint": "仅记录受控位置或文件名，禁止放访问令牌"
+  },
+  "confirmation": {
+    "state": "proposed",
+    "confirmed_by": "",
+    "confirmed_at": "",
+    "scope": ""
+  },
+  "mode": "strict",
+  "source_pages": [],
+  "slide_size": {
+    "width": null,
+    "height": null,
+    "unit": "EMU"
+  },
+  "fixed_areas": [],
+  "text_roles": [],
+  "palette": [],
+  "layout_examples": [],
+  "numbering": "",
+  "exceptions": [],
+  "unverified": [],
+  "last_checked": ""
+}

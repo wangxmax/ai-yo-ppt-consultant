@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>AI-YO PPT Consultant · 制作前确认</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16343c;background:#f0f5f4;font:15px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:850px;margin:22px auto;padding:22px 34px 24px;background:#fff;border-top:5px solid #086960;box-shadow:0 8px 28px #19383a0c}
+header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}header b{font:600 15px/1.4 sans-serif;letter-spacing:.03em;color:#096961}h1{font-size:24px;line-height:1.3;margin:0}p{margin:6px 0 10px;color:#4c686d}
+section{padding:13px 0;border-top:1px solid #dce5e5;display:grid;grid-template-columns:138px 1fr;gap:12px}
+h2{font-size:16px;line-height:1.6;margin:0;padding-top:4px}h2 span{font:600 13px sans-serif;color:#00746b;margin-right:8px}
+.row>*{flex:1;min-width:0}label{display:block;font-size:13px;font-weight:600;color:#3e585f;min-width:0}
+input,button,select,textarea{font-weight:400;font-family:inherit;font-size:15px;line-height:1.45;color:#112f37;background:white;border:1px solid #b6cacc;border-radius:6px;padding:7px 9px}
+[hidden]{display:none!important}input,select,textarea{display:block;margin-top:4px;width:100%;font-weight:400}textarea{resize:vertical}button,summary{cursor:pointer;font-weight:600}button{color:#165454;padding:9px 17px}button:hover{background:#eff7f6}#copy{background:#04655e;color:white;border-color:#04655e}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #23958e;outline-offset:2px}
+#choices{display:flex;gap:6px;flex-wrap:wrap}#choices label{display:flex;gap:6px;align-items:center;border:1px solid #c8d8d8;border-radius:6px;cursor:pointer;padding:8px 10px;color:#21474b;font-weight:500;font-size:14px}
+#choices label:has(:checked){border-color:#007268;color:#00574f;background:#e3f5f2}input[type=radio]{accent-color:#006960;display:inline;width:16px;height:16px;margin:0}small{line-height:1.6;font-size:13px;font-weight:400;color:#496669;display:block;margin-top:5px;overflow-wrap:anywhere}.stack{display:grid;gap:8px;min-width:0}.stack .row>*:last-child{flex:1.4}
+details{border-top:1px solid #dce5e5;padding:12px 0}summary{font-size:14px;color:#20585d}details>div{margin-top:12px}footer{border-top:1px solid #dce5e5;padding-top:14px}#result{font-weight:500;color:#06685e;font-size:14px}#notice{color:#804512}label input[type=file]{font-size:13px}#manual{height:130px;margin-top:12px}#files{max-width:100%}.pr{display:none}
+@media(max-width:700px){main{margin:0;padding:18px}section,.row{display:grid;grid-template-columns:1fr;gap:8px}header b{font-size:13px}h1{font-size:21px}#choices{display:grid;grid-template-columns:1fr}footer{gap:7px}button{padding:8px 12px}input,select,textarea{font-size:16px}}
+@media print{main,body{margin:0;padding:0;box-shadow:none}footer,input,select,textarea,details,.np,#notice,#choices{display:none!important}.pr{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400}section{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><h1>制作前，核对三件事</h1><b>AI-YO PPT Consultant</b></header>
+<p>只改需要调整的地方。完成后，复制确认内容发回对话即可。</p>
+<form id="form" autocomplete="off">
+<section aria-labelledby="a"><h2 id="a"><span>01</span>给谁看</h2><div class="stack">
+<div class="row"><label>听众<input name="audience" placeholder="如 部门负责人"></label><label>主题<input name="topic" placeholder="如 客户服务流程改进"></label></div>
+<label>希望听众了解、学会或决定什么<input name="outcome" placeholder="如 了解现状，暂不讨论立项"></label></div></section>
+<section aria-labelledby="b"><h2 id="b"><span>02</span>怎么交付</h2><div class="stack">
+<div class="row"><label>篇幅或时长<input name="length" placeholder="按内容建议"></label><label>交付内容<input name="delivery" placeholder="如 可编辑 PPTX"></label></div>
+<label>模板与样式<input name="design" placeholder="有模板优先沿用，无模板由 AI 建议"></label></div></section>
+<section aria-labelledby="c"><h2 id="c"><span>03</span>可以用的资料</h2><div>
+<div id="choices" role="radiogroup" aria-labelledby="c">
+<label><input type="radio" name="research" value="仅依据客户材料" checked>只用所给材料</label>
+<label><input type="radio" name="research" value="客户材料为主，允许公开补充">允许公开补充</label>
+<label><input type="radio" name="research" value="允许独立研究">允许独立研究</label></div>
+<small id="notice"></small><div class="pr" id="printed"></div></div></section>
+<details id="more"><summary>更多要求（选填） · 样页、备注、目标软件及附件</summary>
+<div class="stack">
+<div class="row"><label>接下来<select name="confirmation"><option>信息明确时直接制作</option><option>先确认设计规范</option><option>先看样页</option><option>先看大纲</option></select></label>
+<label>阅读方式<select name="medium"><option>由 AI 判断</option><option>现场讲</option><option>独立读</option><option>讲读两用</option></select></label></div>
+<div class="row"><label>主要用途<select name="purpose"><option>由 AI 判断</option><option>现场演讲</option><option>咨询汇报</option><option>阅读报告</option><option>培训教学</option><option>商务提案</option><option>决策分析</option></select></label>
+<label>工作模式<select name="mode"><option>标准</option><option>快速</option><option>专家</option></select></label></div>
+<label>目标软件、保密要求或其他说明<textarea name="constraints" rows="2" placeholder="如 使用 WPS，演讲稿写入备注"></textarea></label>
+<label>资料及用途<textarea name="sources" rows="2" placeholder="如 会议纪要用于内容，旧稿仅参考版式"></textarea></label>
+<label>登记附件名称（可多选）<input id="files" type="file" multiple></label>
+<small>本页只登记文件名，不会上传文件。请把原文件另附在对话中。</small>
+</div></details>
+</form>
+<footer><button type="button" id="copy">复制确认内容</button><button type="button" id="down">保存确认单</button>
+<button type="button" id="print">打印</button><div id="result" role="status"></div></footer>
+<textarea id="manual" readonly hidden aria-label="待复制的确认内容"></textarea>
+<small class="np">需要补充材料时，请在对话中附上原文件。离线修改不会自动提交。</small>
+<noscript>请在支持 JavaScript 的浏览器打开，或直接在对话中说明修改。</noscript>
+</main>
+<script type="application/json" id="preset">{}</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), form=$('#form'), preset=JSON.parse($('#preset').textContent);
+const fields=Array.from(form.elements).filter(f=>f.name&&f.type!=='radio');
+const label={topic:'主题',audience:'听众',outcome:'目标',length:'篇幅',delivery:'交付',design:'模板',research:'资料范围',purpose:'用途',mode:'模式',medium:'阅读方式',confirmation:'接下来',constraints:'其他要求',sources:'资料'};
+for(const field of fields){
+ const val=preset[field.name];
+ if(typeof val==='string')field.value=val;
+ if(!field.closest('details')){const p=document.createElement('span');p.className='pr';field.after(p)}
+}
+const research=form.elements.namedItem('research');
+if(preset.research)research.value=preset.research;
+const current=()=>Object.fromEntries(new FormData(form));
+const textOf=obj=>Object.entries(obj).filter(([k,v])=>v.trim()&&!(['purpose','mode','medium'].includes(k)&&['由 AI 判断','标准'].includes(v))).map(([k,v])=>label[k]+'　'+v.trim()).join('\n');
+const say=t=>$('#result').textContent=t;
+function refresh(){
+ const values=current();
+ const more=Object.fromEntries(Object.entries(values).filter(([k])=>!['topic','audience','outcome','length','delivery','design'].includes(k)));
+ $('#printed').textContent=textOf(more);
+ for(const f of fields)if(f.nextElementSibling)f.nextElementSibling.textContent=f.value||'未指定';
+ const hints={'仅依据客户材料':'不查外部资料。若只提供了模板，还需补充正文材料。','客户材料为主，允许公开补充':'以所给材料为主，公开信息仅用于补充和核实。','允许独立研究':'可以围绕主题查找公开资料，并标明出处。'};
+ const extra=[...[values.purpose,values.medium,values.mode].filter(v=>!['由 AI 判断','标准'].includes(v)),values.confirmation==='信息明确时直接制作'?'':values.confirmation,values.constraints,values.sources].filter(Boolean);
+ $('#notice').textContent=[hints[values.research],...extra].join('　');
+ $('#manual').hidden=true;say('');
+}
+form.addEventListener('input',refresh);form.addEventListener('change',refresh);form.onsubmit=e=>e.preventDefault();refresh();
+$('#files').onchange=e=>{
+ const t=form.elements.namedItem('sources');
+ t.value=[...new Set([...t.value.split('\n'),...Array.from(e.target.files,f=>f.name)].filter(Boolean))].join('\n');
+ refresh();
+};
+$('#copy').onclick=async()=>{
+ const t='请按以下要求继续。\n'+textOf(current());
+ try{await navigator.clipboard.writeText(t);say('已复制，请粘贴回对话。')}
+ catch{const box=$('#manual');box.hidden=false;box.value=t;box.focus();box.select();say('请手动复制下方文字发回对话。')}
+};
+$('#down').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(current(),null,2)],{type:'application/json'}));
+ a.download='PPT_需求确认单.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say('请把下载的确认单发回对话。');
+};
+$('#print').onclick=()=>window.print();
+</script></body></html>

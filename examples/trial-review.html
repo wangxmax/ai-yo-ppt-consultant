@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>17 家试用客户没完成配置，要统一培训吗？ · AI-YO PPT Consultant</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f3a;--mint:#087366;--paper:#fff;--muted:#4a646d;--line:#d4dfde;--soft:#eef5f3;--coral:#b04a27}
+body{margin:0;background:#f3f5f3;color:var(--ink);font:16px/1.65 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+main{max-width:1120px;margin:auto;padding:0 34px}
+header,footer,.hrow,nav,.kicker{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c9d6d4;padding:18px 0 16px;font-size:14px}
+header b{font:700 18px/1.2 system-ui;letter-spacing:-.5px}header b i{font-style:normal;color:var(--mint)}
+header span,small,footer,.kicker{font-size:13px;color:var(--muted)}
+.intro{padding:28px 0 21px}
+.meta{font-weight:bold;color:var(--mint);font-size:14px;letter-spacing:.06em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3.4vw,38px);line-height:1.4;margin:6px 0 10px;letter-spacing:-.025em}
+.intro p{color:#3b5761;max-width:955px;font-size:17px}
+nav{padding:10px 0 16px}
+nav>div{display:flex;gap:4px;padding:4px;background:#dfe8e5;border-radius:9px}
+button{cursor:pointer;background:transparent;border:0;line-height:1.5;font-family:inherit;font-size:15px;font-weight:600;color:#39535b;padding:10px 19px;border-radius:6px}
+button:focus-visible,summary:focus-visible{outline:3px solid #cf7f2e;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:white}
+nav small{font-size:14px}
+article{background:white;border:1px solid var(--line);border-top:4px solid var(--mint);box-shadow:0 6px 18px #163f4608;padding:24px 34px 20px}
+.kicker{font-weight:600;letter-spacing:.03em}
+.kicker b{color:var(--mint)}
+h2{font-size:clamp(21px,2.4vw,28px);line-height:1.5;margin:10px 0 17px}
+.grid{display:grid;grid-template-columns:1.18fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;gap:30px}
+.grid>div+div{border-left:1px solid var(--line);padding-left:30px}
+h3{font-size:17px}
+.base{color:var(--muted);font-size:14px;margin:3px 0 14px}
+.stat{font-size:15px;color:var(--muted);margin:3px 0}
+.stat strong{font:700 49px/1.1 system-ui;color:var(--ink);letter-spacing:-.04em;margin-right:8px}
+.stack{display:flex;height:48px;color:white;font:600 19px/48px system-ui;margin-top:16px}
+.stack i{font-style:normal;text-align:center}
+.done{background:var(--mint);width:32%}.todo{background:#395c74;width:68%}
+.legend{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
+ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:n}
+li{display:flex;align-items:baseline;gap:12px;line-height:1.65;padding:7px 0;border-bottom:1px solid #e4ebea;font-size:15.5px}
+li:last-child{border-bottom:0}
+li:before{counter-increment:n;content:counter(n,decimal-leading-zero);color:var(--mint);font:600 13px system-ui}
+li b{color:#0d5957}
+.bar{display:grid;grid-template-columns:124px 1fr 44px;align-items:center;margin:9px 0;gap:8px;font-size:15px}
+.bar i{display:block;height:17px;width:var(--size);background:#44747d}
+.bar b{white-space:nowrap;font:700 16px/1.3 system-ui;text-align:right}
+.bar.hot i{background:var(--coral)}.hot b,.hot span{color:var(--coral);font-weight:bold}
+.bar.un i{background:#a6b8b9}
+.action{display:flex;align-items:baseline;gap:16px;padding:16px 0 8px;font-weight:600}
+.action b{white-space:nowrap;color:var(--mint)}
+.ref{font-size:12.5px;color:#526b75}
+.details{display:grid;grid-template-columns:.95fr 1.05fr;gap:35px;padding:22px 0}
+.details h3{font-size:16px;margin-bottom:5px;color:var(--mint)}
+.details p{font-size:15px;color:#3d5760}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{font-size:15px;cursor:pointer;font-weight:bold;color:#144c55}
+details p{font-size:15px;margin-top:8px}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;margin:10px 0}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#e3ece8}
+footer{border-top:1px solid var(--line);padding:18px 0 25px}
+[hidden]{display:none!important}
+@media(max-width:780px){
+main{padding:0 16px}header{gap:5px}header b{font-size:16px}.intro{padding:21px 0 12px}.intro p{font-size:15px}
+nav{gap:6px}nav>div{width:100%}button{padding:10px 3px;font-size:14px;flex:1}
+nav small{font-size:13px}.grid,.details{grid-template-columns:minmax(0,1fr);gap:16px}
+.grid>div+div{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
+article{padding:15px 16px}.kicker{font-size:12px}h2{margin:8px 0 12px}
+.bar{grid-template-columns:110px 1fr 34px;font-size:14px}.action{display:block;font-size:15px}.action b{display:block;margin-bottom:4px}td,th{padding:6px 4px}td:first-child{width:20%}td:nth-child(2){width:16%}.stack{margin-top:12px}
+}
+@media print{nav,footer,summary{display:none}main{padding:0}article{box-shadow:none;break-inside:avoid}body{background:white}*{print-color-adjust:exact}}
+</style></head><body>
+<main>
+<header><b><i>AI-YO</i> PPT Consultant</b><span>企业案例 01　/　销售周会　·　虚构数据</span></header>
+<section class="intro">
+<div class="meta">销售负责人的原始需求</div>
+<h1>17 家试用客户没完成配置，要统一培训吗？</h1>
+<p>“客户试用我们的软件，有 17 家还没配好。下周实施顾问只能腾出半天。周一会上，我有 3 分钟请总经理决定这半天怎么用。”</p>
+</section>
+<nav aria-label="切换资料条件"><div>
+<button aria-pressed="true" aria-controls="before" id="first">01　只有试用台账</button>
+<button aria-pressed="false" aria-controls="after" id="second">02　补上回访记录</button>
+</div>
+<small>切换资料，看看汇报结论和用图怎么变。</small></nav>
+<div aria-live="polite">
+<section id="before">
+<article>
+<div class="kicker"><b>本月试用进展</b><span>汇报页示意　/　仅有台账</span></div>
+<h2>17 家未完成首次配置，先查清原因，再决定是否培训</h2>
+<div class="grid">
+<div><h3>本月新增 25 家试用客户</h3>
+<p class="base">截至周五，按客户首次配置的完成状态统计</p>
+<div class="stat"><strong>32%</strong>首次配置完成率</div>
+<div class="stack" role="img" aria-label="已完成8家占32%，未完成17家占68%"><i class="done">8</i><i class="todo">17</i></div>
+<div class="legend"><span>已完成 8 家</span><span>未完成 17 家</span></div>
+</div>
+<div><h3>回访要查清三件事</h3>
+<ol>
+<li><span><b>进度</b>　客户上次操作到了哪一步？</span></li>
+<li><span><b>障碍</b>　当时发生了什么，为什么停下？</span></li>
+<li><span><b>帮助</b>　客户希望谁来帮忙，解决哪件事？</span></li>
+</ol>
+<p class="base">台账只记录了结果，无法判断有多少客户需要培训。</p>
+</div>
+</div>
+<div class="action"><b>请总经理决定</b><span>是否先预留半天，由客户经理周二前回访 17 家，再确定顾问的安排？</span></div>
+<div class="ref">依据为模拟试用台账。每家计一次，完成率为 8 ÷ 25。</div>
+</article>
+<div class="details">
+<div><h3>为什么先问需求</h3><p>总经理要决定顾问的半天怎么用。先问清会议要作什么决定，才能判断汇报里是否需要一份培训计划。</p></div>
+<div><h3>为什么用一根比例条</h3><p>已知信息只有完成状态。用两段长度展示 25 家客户的进度，把尚需核实的问题留在右侧，避免把猜测画成原因。</p></div>
+</div>
+</section>
+<section hidden id="after">
+<article>
+<div class="kicker"><b>顾问时间安排建议</b><span>汇报页示意　/　已补回访</span></div>
+<h2>建议把半天留给卡在数据导入的 3 家客户</h2>
+<div class="grid">
+<div><h3>17 家未完成客户，各自卡在哪里？</h3>
+<p class="base">13 家已回复，每家只记一个主要障碍。4 家待核实。</p>
+<div class="bar" style="--size:100%"><span>等待管理员授权</span><i></i><b>6 家</b></div>
+<div class="bar" style="--size:66.6667%"><span>还没安排时间</span><i></i><b>4 家</b></div>
+<div class="bar hot" style="--size:50%"><span>数据导入报错</span><i></i><b>3 家</b></div>
+<div class="bar un" style="--size:66.6667%"><span>暂未取得联系</span><i></i><b>4 家</b></div>
+<small>4 家未回复客户的实际困难仍未知。</small>
+</div>
+<div><h3>谁来跟进，具体做什么</h3>
+<ol>
+<li><span><b>实施顾问</b>　为 3 家排查报错，当场验证导入。</span></li>
+<li><span><b>客户经理</b>　帮 6 家催授权，和另 4 家约时间。</span></li>
+<li><span><b>销售负责人</b>　追访未回复的 4 家，周五复盘。</span></li>
+</ol>
+</div></div>
+<div class="action"><b>请总经理决定</b><span>是否按上述分工处理，暂缓统一培训？若后续发现共性操作难点，再安排小班讲解。</span></div>
+<div class="ref">依据为模拟试用台账和回访记录。3 家报告导入报错，故障原因及排查结果仍待验证。</div>
+</article>
+<div class="details">
+<div><h3>为什么建议变了</h3><p>回访显示，等待授权和没安排时间的客户共 10 家。统一授课很难直接解决这些问题。3 家报告导入报错，最值得先用顾问的时间排查。</p></div>
+<div><h3>为什么突出 3 家</h3><p>会上要决定顾问的半天怎么用。横条按人数等比例绘制，用强调色标出最需要顾问介入的一组，右边直接对应后续分工。</p></div>
+</div>
+</section></div>
+<details id="source"><summary>查看模拟底稿与统计口径</summary>
+<p>试用台账共 25 家，编号 01 至 08 已完成，09 至 25 未完成。下列补充资料只用于第二种情形。每家按一个主要障碍归类，“未联系上”单独列出。</p>
+<table><thead><tr><th>客户编号</th><th>家数</th><th>回访摘要</th></tr></thead>
+<tbody><tr><td>09–14</td><td>6</td><td>客户已发起申请，管理员还未授权。</td></tr>
+<tr><td>15–18</td><td>4</td><td>本周未安排配置时间。</td></tr>
+<tr><td>19–21</td><td>3</td><td>导入时收到报错，原因尚未排查。</td></tr>
+<tr><td>22–25</td><td>4</td><td>暂未取得联系，无从判定未完成的原因。</td></tr></tbody></table>
+<p>两个情形使用同一批客户和同一统计时点。情形二假设会上已取得补充记录。所有时间安排均为方案建议，未假设结论得到批准或带来实际效果。</p>
+</details>
+<details><summary>如果只有 3 分钟，会上怎么讲？</summary>
+<p><b>前 30 秒</b>　说清这次要决定顾问半天怎么用，先给出与手头证据匹配的建议。</p>
+<p><b>接下来 90 秒</b>　只有台账时说明需要核实什么。有回访记录时，解释各组问题，以及哪些问题需要顾问介入。</p>
+<p><b>最后 60 秒</b>　请总经理确认分工和复核时间，说明发现新情况后如何调整安排。</p>
+</details>
+<footer><span>© 2026 AI-YO企业AI实战</span><span>模拟案例，仅展示需求分析与汇报表达</span></footer>
+</main>
+<script>
+const buttons=Array.from(document.querySelectorAll('nav button'));
+function show(which){
+ buttons.forEach(b=>{
+  const current=b===which;
+  b.setAttribute('aria-pressed',String(current));
+  document.getElementById(b.getAttribute('aria-controls')).hidden=!current;
+ });
+}
+buttons.forEach(b=>b.onclick=()=>show(b));
+</script>
+</body></html>
