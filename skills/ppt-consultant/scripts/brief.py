@@ -16,6 +16,9 @@ def main():
     names = set(re.findall(r'<(?:input|textarea|select)\b[^>]*\bname="([^"]+)"', template))
     if not isinstance(values, dict) or set(values) - names or any(not isinstance(v, str) for v in values.values()):
         ap.error("Use string fields from " + ", ".join(sorted(names)))
+    if "research" in values:
+        choices = {"A": "仅依据客户材料", "B": "客户材料为主，允许公开补充", "C": "允许独立研究"}
+        values["research"] = choices.get(values["research"].strip().upper(), values["research"])
     if "research" in values and values["research"] not in re.findall(
             r'name="research" value="([^"]+)"', template):
         ap.error("Unknown research option. Use the exact option in K01.")

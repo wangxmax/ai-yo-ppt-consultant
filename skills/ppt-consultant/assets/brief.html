@@ -30,10 +30,10 @@ details{border-top:1px solid #dce5e5;padding:12px 0}summary{font-size:14px;color
 <label>模板与样式<input name="design" placeholder="有模板优先沿用，无模板由 AI 建议"></label></div></section>
 <section aria-labelledby="c"><h2 id="c"><span>03</span>可以用的资料</h2><div>
 <div id="choices" role="radiogroup" aria-labelledby="c">
-<label><input type="radio" name="research" value="仅依据客户材料" checked>只用所给材料</label>
-<label><input type="radio" name="research" value="客户材料为主，允许公开补充">允许公开补充</label>
-<label><input type="radio" name="research" value="允许独立研究">允许独立研究</label></div>
-<small id="notice"></small><div class="pr" id="printed"></div></div></section>
+<label><input type="radio" name="research" value="仅依据客户材料" checked>A　只用所给材料</label>
+<label><input type="radio" name="research" value="客户材料为主，允许公开补充">B　按需补查公开资料</label>
+<label><input type="radio" name="research" value="允许独立研究">C　独立研究</label></div>
+<label id="gaprow" hidden>待补资料（可修改）<input name="gaps"></label><small id="notice"></small><div class="pr" id="printed"></div></div></section>
 <details id="more"><summary>更多要求（选填） · 样页、备注、目标软件及附件</summary>
 <div class="stack">
 <div class="row"><label>接下来<select name="confirmation"><option>信息明确时直接制作</option><option>先确认设计规范</option><option>先看样页</option><option>先看大纲</option></select></label>
@@ -57,12 +57,13 @@ details{border-top:1px solid #dce5e5;padding:12px 0}summary{font-size:14px;color
 'use strict';
 const $=s=>document.querySelector(s), form=$('#form'), preset=JSON.parse($('#preset').textContent);
 const fields=Array.from(form.elements).filter(f=>f.name&&f.type!=='radio');
-const label={topic:'主题',audience:'听众',outcome:'目标',length:'篇幅',delivery:'交付',design:'模板',research:'资料范围',purpose:'用途',mode:'模式',medium:'阅读方式',confirmation:'接下来',constraints:'其他要求',sources:'资料'};
+const label={topic:'主题',audience:'听众',outcome:'目标',length:'篇幅',delivery:'交付',design:'模板',research:'资料范围',purpose:'用途',mode:'模式',medium:'阅读方式',confirmation:'接下来',constraints:'其他要求',sources:'资料',gaps:'待补资料'};
 for(const field of fields){
  const val=preset[field.name];
  if(typeof val==='string')field.value=val;
  if(!field.closest('details')){const p=document.createElement('span');p.className='pr';field.after(p)}
 }
+$('#gaprow').hidden=!String(preset.gaps||'').trim();
 const research=form.elements.namedItem('research');
 if(preset.research)research.value=preset.research;
 const current=()=>Object.fromEntries(new FormData(form));
@@ -70,10 +71,10 @@ const textOf=obj=>Object.entries(obj).filter(([k,v])=>v.trim()&&!(['purpose','mo
 const say=t=>$('#result').textContent=t;
 function refresh(){
  const values=current();
- const more=Object.fromEntries(Object.entries(values).filter(([k])=>!['topic','audience','outcome','length','delivery','design'].includes(k)));
+ const more=Object.fromEntries(Object.entries(values).filter(([k])=>!['topic','audience','outcome','length','delivery','design','gaps'].includes(k)));
  $('#printed').textContent=textOf(more);
  for(const f of fields)if(f.nextElementSibling)f.nextElementSibling.textContent=f.value||'未指定';
- const hints={'仅依据客户材料':'不查外部资料。若只提供了模板，还需补充正文材料。','客户材料为主，允许公开补充':'以所给材料为主，公开信息仅用于补充和核实。','允许独立研究':'可以围绕主题查找公开资料，并标明出处。'};
+ const hints={'仅依据客户材料':'仅使用已提供的内容，模板示例不作为事实依据。','客户材料为主，允许公开补充':'以所给材料为主，公开信息仅用于补充和核实。','允许独立研究':'可以围绕主题查找公开资料，并标明出处。'};
  const extra=[...[values.purpose,values.medium,values.mode].filter(v=>!['由 AI 判断','标准'].includes(v)),values.confirmation==='信息明确时直接制作'?'':values.confirmation,values.constraints,values.sources].filter(Boolean);
  $('#notice').textContent=[hints[values.research],...extra].join('　');
  $('#manual').hidden=true;say('');

@@ -8,6 +8,8 @@
 
 有公司模板时优先沿用。你可以只要提纲或逐页文案，也可以在支持制作演示文稿的环境里生成可编辑的 PPT。
 
+**[v1.2.0 正式版](CHANGELOG.md)**　安装后自带 45 个离线布局和 6 张职场样页。只改一页、只写标题或继续已确认的任务时，直接处理相应部分。
+
 ## 六种职场场景，各看一页
 
 点击图片查看大图。案例和数据均为模拟，主题演讲页的纸飞机背景和培训页的人物插画由 AI 生成。
@@ -43,9 +45,9 @@
 |---|---|
 | 给谁看 | 新员工。学会识别会议中没有承诺的负责人和截止时间。 |
 | 怎么交付 | 15 分钟，建议 6 页可编辑 PPT，含一次独立练习。 |
-| 可以用的资料 | 只用所给材料。也可以允许公开补充或独立研究。 |
+| 可以用的资料 | 现有材料够用。A 只用所给资料（默认），B 按缺口补查公开资料，C 围绕主题独立研究。 |
 
-回复“按此制作”或“改成 4 页，其他照旧”即可继续。已经确认的续作、只做局部或明确要求直接完成时会跳过启动确认。明确要求先看样页时，看到样页后再决定是否继续。
+回复“按此制作”或“改成 4 页，选 B”即可继续。如果材料有缺口，助手会在第三行一次列出需要补充的内容。已经确认的续作、只做局部或明确要求直接完成时会跳过启动确认。明确要求先看样页时，看到样页后再决定是否继续。
 
 其他示例
 
@@ -59,13 +61,26 @@
 2. 在该环境中选用 ppt-consultant，发送上面的示例。语言模型负责理解任务与策划内容，文件制作需要宿主提供 PPTX 编辑和渲染能力。只有文本环境时交付逐页稿或审阅清单。
 3. 只看离线表单和布局图鉴时，下载目录后在浏览器打开 HTML 文件。脚本需要 Python 3.10 或更高版本。检查 PDF 另需将 Poppler 的 pdfinfo、pdftotext、pdffonts、pdftoppm、pdfimages 放到可执行路径。制作端和查看端均需有适用的中文字体。
 
+**从旧版升级**　先把自建布局、公司模板和客户档案保存在项目的独立目录。用新版完整目录更新原来的 `ppt-consultant`。调用名保持不变。已下载 v0.2 布局库的用户可以保留原包，无须重复导入。
+
+## 同样是四项服务，为什么会选不同的图？
+
+| 读者想弄清楚的事 | 推荐表达 | 选择理由 |
+|---|---|---|
+| 服务怎样逐步深入？ | 阶梯图，底部一条横栏 | 用台阶表示深度，把共同目标放在四级服务下方。 |
+| 眼下该选哪一项？ | 需求与服务对照表 | 让读者找到适合自己的服务，避免误以为必须按顺序购买。 |
+
+助手先看客户模板里有没有合适的页面，再按业务关系查 [45 个布局](skills/ppt-consultant/resources/index.md)，最多比较两个候选。每条布局都说明了何时适用、何时会误导，以及怎样在 PPT 中保留可编辑性。[六类样页指南](skills/ppt-consultant/resources/samples/guide.md) 说明了为什么咨询报告可以紧凑一些，课堂练习则需要更多留白。
+
+**布局和样页可离线查阅。** 助手运行和文件制作所需的环境取决于所用平台。要补充自己的布局，可在项目目录另存 [八列表格示例](skills/ppt-consultant/resources/index.md#两个可选位置)，并在使用时指定该目录。新版官方布局包也可单独加载。两种方式都无需改动 Skill 本身。
+
 ## 从需求到交付
 
 | 环节 | 方法与资源 |
 |---|---|
 | 需求与证据 | [确认规则](skills/ppt-consultant/references/K01-brief.md) · [证据边界](skills/ppt-consultant/references/K02-evidence.md) · [可选离线确认单](skills/ppt-consultant/assets/brief.html) |
 | 内容 | [结构化思考](skills/ppt-consultant/references/K03-logic.md) · [故事线](skills/ppt-consultant/references/K04-story.md) · [逐页策划](skills/ppt-consultant/references/K05-pages.md) |
-| 设计 | [模板复用](skills/ppt-consultant/references/K06-template.md) · [36 种离线构图](skills/ppt-consultant/assets/layouts.html) · [布局索引](skills/ppt-consultant/references/layouts.md) |
+| 设计 | [模板复用](skills/ppt-consultant/references/K06-template.md) · [36 种基础线框图](skills/ppt-consultant/assets/layouts.html) · [9 种增补布局](skills/ppt-consultant/resources/catalog/extra.md) · [离线检索](skills/ppt-consultant/scripts/find_layout.py) |
 | 交付 | [制作与验收](skills/ppt-consultant/references/K07-production.md) · [复核表](skills/ppt-consultant/assets/review.html) · [24 个业务测试场景](skills/ppt-consultant/references/K08-learning.md) |
 
 优先复用客户提供的正式模板，找不到匹配页面时再考虑已有布局或原创。图鉴为独立制作的线框示意，不包含客户原稿。信息介绍和决策汇报分别组织内容，未经要求不加入投资或试点申请。模型能力会影响选材、逻辑和措辞，使用前请安排业务复核。
@@ -76,6 +91,8 @@
 
 ```sh
 python3 -m unittest discover -s tests -v
+python3 skills/ppt-consultant/scripts/find_layout.py --check
+python3 skills/ppt-consultant/scripts/find_layout.py "按需选服务"
 python3 skills/ppt-consultant/scripts/deck_check.py ../private/deck.pptx --strict
 python3 skills/ppt-consultant/scripts/delivery_check.py ../private/deck.pptx --pdf ../private/deck.pdf --expected-pages 6 --expect-text 会议纪要
 python3 skills/ppt-consultant/scripts/delivery_check.py ../private/resaved.pptx --baseline ../private/deck.pptx
